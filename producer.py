@@ -40,7 +40,7 @@ orders = [
     {
         'order_id': uuid.uuid4().hex,
         'customer_id': uuid.uuid4().hex,
-        'amount': 200.0
+        'amount': 4854856.0
     },
     {
         'order_id': uuid.uuid4().hex,

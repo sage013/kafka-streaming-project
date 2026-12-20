@@ -16,17 +16,24 @@ consumer.subscribe(['orders'])
 
 print("Kafka consumer initialized successfully!")   
 
-while True:
-    msg = consumer.poll(1.0)
+try:
+    while True:
+        msg = consumer.poll(1.0)
 
-    if msg is None:
-        continue
+        if msg is None:
+            continue
 
-    if msg.error():
-        print(f"Consumer error: {msg.error()}")
-        continue
+        if msg.error():
+            print(f"Consumer error: {msg.error()}")
+            continue
 
-    order = json.loads(msg.value().decode('utf-8'))
-    print(f"Received order: {order}")
+        order = json.loads(msg.value().decode('utf-8'))
+        print(f"Received order: {order}")
+
+except KeyboardInterrupt:
+    print("Consumer interrupted by user.")
+finally:
+    consumer.close()
+    print("Kafka consumer closed.")
 
 
